@@ -1,0 +1,24 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "env": {
+    "NEXT_PUBLIC_SPOTIFY_CLIENT_ID": "@spotify-client-id",
+    "NEXT_PUBLIC_SPOTIFY_REDIRECT_URI": "https://driftdown.vercel.app/callback",
+    "REQUESTY_API_KEY": "@requesty-api-key",
+    "NEXT_PUBLIC_SUPABASE_URL": "@supabase-url",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "@supabase-anon-key"
+  },
+  "build": {
+    "env": {
+      "NEXT_PUBLIC_SUPABASE_URL": "@supabase-url",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY": "@supabase-anon-key"
+    }
+  },
+  "functions": {
+    "app/callback/route.ts": {
+      "maxDuration": 30
+    }
+  }
+}
