@@ -1,3 +1,5 @@
+'use client'
+
 import BottomNav from '@/components/BottomNav'
 import WindDownGate from '@/components/WindDownGate'
 import { useEffect, useState } from 'react'

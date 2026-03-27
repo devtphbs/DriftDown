@@ -49,7 +49,10 @@ export default function AICoach() {
       }
 
       const sleepData = {
-        entries: entries.slice(-7), // Last 7 nights
+        entries: entries.slice(-7).map(entry => ({
+          ...entry,
+          duration: entry.duration || 0,
+        })),
         stats,
       }
 

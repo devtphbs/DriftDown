@@ -1,10 +1,12 @@
 'use client'
 
-import { useEffect } from 'react'
+import { Suspense } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { spotifyAPI } from '@/lib/spotify'
+import { motionDetector } from '@/lib/motionDetector'
 
-export default function Callback() {
+function CallbackContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -42,5 +44,17 @@ export default function Callback() {
         <p className="text-soft-white opacity-70">Connecting to Spotify...</p>
       </div>
     </div>
+  )
+}
+
+export default function Callback() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-deep-navy flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-warm-amber mx-auto"></div>
+      </div>
+    }>
+      <CallbackContent />
+    </Suspense>
   )
 }
